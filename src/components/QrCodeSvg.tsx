@@ -33,9 +33,9 @@ export function QrCodeSvg({ value, size = 160 }: QrCodeSvgProps) {
           height: size,
           display: "grid",
           placeItems: "center",
-          background: "#f5f5f4",
+          background: "#f1f5f9",
           fontSize: "0.75rem",
-          color: "#78716c"
+          color: "#64748b"
         }}
       >
         Generating QR…

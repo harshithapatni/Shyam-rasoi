@@ -17,8 +17,8 @@ export function SyamLogo({
 }: SyamLogoProps) {
   const emblemPx = size === "lg" ? 56 : size === "sm" ? 40 : 48;
   const titleSize = size === "lg" ? "1.65rem" : size === "sm" ? "1.22rem" : "1.4rem";
-  const textColor = theme === "light" ? "#ffffff" : "#1c1917";
-  const subColor = theme === "light" ? "rgba(255, 248, 238, 0.78)" : "#78716c";
+  const textColor = theme === "light" ? "#ffffff" : "#0f172a";
+  const subColor = theme === "light" ? "rgba(248, 245, 238, 0.78)" : "#64748b";
 
   return (
     <span className="syam-logo" style={{ display: "inline-flex", alignItems: "center", gap: "0.7rem" }}>
@@ -29,7 +29,7 @@ export function SyamLogo({
           borderRadius: "50%",
           overflow: "hidden",
           background: "#fff",
-          border: "2px solid #d4963a",
+          border: "2px solid #e89b3c",
           boxShadow: "0 4px 14px rgba(0, 0, 0, 0.18)",
           flexShrink: 0,
           display: "inline-flex",

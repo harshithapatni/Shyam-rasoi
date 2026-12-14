@@ -10,7 +10,7 @@ export async function generateQrSvg(text: string, width = 180): Promise<string> 
     margin: 2,
     errorCorrectionLevel: "M",
     color: {
-      dark: "#1C1917",
+      dark: "#0B1115",
       light: "#FFFFFF"
     }
   });

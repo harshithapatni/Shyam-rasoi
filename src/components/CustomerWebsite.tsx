@@ -461,7 +461,7 @@ export function CustomerWebsite() {
             <div>
               <strong
                 style={{
-                  color: "#f5f3ee",
+                  color: "#f8f5ee",
                   fontFamily: "var(--font-display), Georgia, serif",
                   fontSize: "1.35rem"
                 }}
