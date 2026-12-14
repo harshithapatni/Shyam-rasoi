@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shyam Rasoi Sagarpur | Order Online</title>
+<style>
+:root{--red:#9f1d22;--gold:#d6a84f;--cream:#fffaf2;--ink:#272321;--muted:#746b65}
+*{box-sizing:border-box}body{margin:0;background:#f7f3ed;color:var(--ink);font-family:Arial, sans-serif}
+header{background:linear-gradient(135deg,#76151a,#b72c2e);color:white;padding:25px 18px 22px;text-align:center}
+.logo{width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 9px;font-size:27px;color:#f5d38a}
+h1{font-family:Georgia,serif;letter-spacing:1.5px;margin:0;font-size:26px}header p{margin:6px 0 0;color:#ffe9d0;font-size:12px;letter-spacing:2px}
+.wrap{max-width:760px;margin:auto;padding:16px 13px 100px}.welcome{background:white;border-radius:16px;padding:17px;margin-bottom:15px;box-shadow:0 3px 14px #2415090c}
+.welcome h2{margin:0 0 6px;font-size:19px}.welcome p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 12px;position:sticky;top:0;background:#f7f3ed;z-index:2}
+.tab{border:1px solid #e5d9cb;background:white;color:#5a4035;border-radius:22px;padding:10px 14px;white-space:nowrap;font-weight:700;font-size:12px}
+.tab.active{background:var(--red);color:white;border-color:var(--red)}
+.section-title{font-size:17px;margin:15px 2px 10px}.item{background:white;border-radius:13px;padding:13px;margin:9px 0;display:flex;align-items:center;gap:10px;box-shadow:0 2px 9px #24150909}
+.veg{width:15px;height:15px;border:1.5px solid #21854b;display:inline-grid;place-items:center;flex:none}.veg:after{content:"";width:7px;height:7px;background:#21854b;border-radius:50%}
+.info{flex:1;min-width:0}.name{font-weight:700;font-size:14px;line-height:1.35}.price{font-size:12px;color:var(--muted);margin-top:4px}
+.controls{display:flex;align-items:center;gap:6px}.size{max-width:92px;border:1px solid #e5d9cb;border-radius:8px;padding:7px 4px;background:#fff;font-size:11px}.add{background:var(--red);border:0;color:white;border-radius:8px;padding:8px 11px;font-weight:bold}
+.cartbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eadfd3;padding:12px max(14px,calc((100% - 730px)/2));display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:4}.cartbar small{display:block;color:var(--muted);font-size:11px}.cartbar strong{font-size:16px}.viewcart{background:var(--red);color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:bold}
+.panel{display:none;background:white;border-radius:16px;padding:16px;margin-top:14px}.panel.show{display:block}.panel h3{margin:0 0 12px}.cartrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #eee;padding:9px 0;font-size:13px}.qty button{border:1px solid #ddd;background:#fff;border-radius:6px;padding:3px 8px}.field{width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;margin:6px 0 10px;font-size:14px}.action{width:100%;background:#21854b;color:#fff;border:0;border-radius:10px;padding:13px;font-weight:bold;margin-top:8px}.note{font-size:11px;color:var(--muted);line-height:1.5}.empty{color:var(--muted);font-size:13px;padding:12px 0}
+@media(min-width:650px){.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.item{min-height:82px}}
+</style></head><body>
+<header><div class="logo">श्री</div><h1>SHYAM RASOI</h1><p>SAGARPUR · PURE VEGETARIAN</p></header>
+<main class="wrap">
+<div class="welcome"><h2>Welcome to Shyam Rasoi Sagarpur</h2><p>Freshly prepared food, made with care. Choose your favourite dishes and add them to your cart.</p></div>
+<div class="tabs" id="tabs"></div><div id="menu"></div>
+<section class="panel" id="cart"><h3>Your Order</h3><div id="cartitems"></div><div class="cartrow"><b>Total</b><b id="total">₹0</b></div>
+<h3 style="margin-top:18px">Customer Details</h3><input class="field" id="customer" placeholder="Customer name"><input class="field" id="phone" placeholder="Mobile number" inputmode="tel"><select class="field" id="ordertype"><option>Takeaway</option><option>Dine-in</option><option>Delivery (confirm by phone)</option></select><textarea class="field" id="address" placeholder="Delivery address / special instructions" rows="2"></textarea>
+<button class="action" onclick="placeOrder()">Create Demo Order</button><p class="note">Demo only: Demo preview: order creation and separate KOT/Bill print previews work in this browser. Live order receiving and automatic Wi-Fi printing require server and printer-bridge setup.</p>
+</section>
+<section class="panel" id="printactions" style="display:none"><h3>Order Created: <span id="orderid"></span></h3><p class="note">Choose separate print slips. In the print dialog, select your KPC307-UEWB Wi-Fi printer.</p><button class="action" onclick="printSlip('kot')">Print Kitchen KOT</button><button class="action" style="background:#9f1d22" onclick="printSlip('bill')">Print Customer Bill</button></section></main>
+<div class="cartbar"><div><strong id="barcount">0 items · ₹0</strong><small>Shyam Rasoi Sagarpur</small></div><button class="viewcart" onclick="toggleCart()">View Cart →</button></div>
+<script>
+const menuData={"Combos & Meals": [{"name": "Special Kadhai Paneer Rice Combo", "prices": {"Price (₹)": 299}}, {"name": "Paneer Masala Rice Combo", "prices": {"Price (₹)": 299}}, {"name": "Shahi Paneer Rice Combo", "prices": {"Price (₹)": 299}}, {"name": "Matar Paneer Rice Combo", "prices": {"Price (₹)": 299}}, {"name": "Palak Paneer Rice Combo", "prices": {"Price (₹)": 299}}, {"name": "Paneer Lababdar Rice Combo", "prices": {"Price (₹)": 299}}, {"name": "Dal Makhani Rice Combo", "prices": {"Price (₹)": 249}}, {"name": "Dal Fry Rice Combo", "prices": {"Price (₹)": 229}}, {"name": "Chole Fry Rice Combo", "prices": {"Price (₹)": 239}}, {"name": "Rajma Fry Rice Combo", "prices": {"Price (₹)": 239}}, {"name": "Kadhi Rice Combo", "prices": {"Price (₹)": 239}}, {"name": "Paneer Bhujia with 2 Tandoori Roti", "prices": {"Price (₹)": 249}}, {"name": "Tawa Paneer with 2 Tandoori Roti", "prices": {"Price (₹)": 249}}, {"name": "Tawa Chaap with 2 Tandoori Roti", "prices": {"Price (₹)": 249}}, {"name": "Soya Chaap with 2 Tandoori Roti", "prices": {"Price (₹)": 249}}, {"name": "Mix Veg with 2 Tandoori Roti", "prices": {"Price (₹)": 229}}, {"name": "Matar Mushroom with 2 Tandoori Roti", "prices": {"Price (₹)": 239}}, {"name": "Baingan Bharta with 2 Tandoori Roti", "prices": {"Price (₹)": 249}}], "Main Course": [{"name": "Kadhai Paneer", "prices": {"Half (₹)": 240, "Full (₹)": 360}}, {"name": "Paneer Masala", "prices": {"Half (₹)": 240, "Full (₹)": 280}}, {"name": "Shahi Paneer", "prices": {"Half (₹)": 240, "Full (₹)": 280}}, {"name": "Matar Paneer", "prices": {"Half (₹)": 240, "Full (₹)": 280}}, {"name": "Palak Paneer", "prices": {"Half (₹)": 240, "Full (₹)": 280}}, {"name": "Chana Masala", "prices": {"Half (₹)": 240, "Full (₹)": 280}}, {"name": "Soya Chaap", "prices": {"Quarter (₹)": 140, "Half (₹)": 240, "Full (₹)": 280}}, {"name": "Mix Veg", "prices": {"Quarter (₹)": 140, "Half (₹)": 240, "Full (₹)": 280}}, {"name": "Paneer Lababdar", "prices": {"Half (₹)": 240, "Full (₹)": 280}}, {"name": "Tawa Paneer", "prices": {"Half (₹)": 240, "Full (₹)": 280}}, {"name": "Matar Mushroom", "prices": {"Quarter (₹)": 140, "Half (₹)": 240, "Full (₹)": 280}}, {"name": "Paneer Bhujia", "prices": {"Quarter (₹)": 150, "Half (₹)": 250, "Full (₹)": 290}}, {"name": "Tawa Chaap", "prices": {"Quarter (₹)": 140, "Half (₹)": 240, "Full (₹)": 280}}, {"name": "Dal Fry", "prices": {"Quarter (₹)": 100, "Half (₹)": 140, "Full (₹)": 180}}, {"name": "Dal Makhani", "prices": {"Quarter (₹)": 130, "Half (₹)": 160, "Full (₹)": 250}}, {"name": "Chole Fry", "prices": {"Quarter (₹)": 100, "Half (₹)": 160, "Full (₹)": 200}}, {"name": "Aloo Matar", "prices": {"Quarter (₹)": 100, "Half (₹)": 160, "Full (₹)": 200}}, {"name": "Aloo Gobhi", "prices": {"Quarter (₹)": 100, "Half (₹)": 160, "Full (₹)": 200}}, {"name": "Kadhi Pakoda", "prices": {"Quarter (₹)": 100, "Half (₹)": 160, "Full (₹)": 200}}, {"name": "Baingan Bharta", "prices": {"Quarter (₹)": 120, "Half (₹)": 190, "Full (₹)": 240}}, {"name": "Rajma Fry", "prices": {"Quarter (₹)": 100, "Half (₹)": 160, "Full (₹)": 200}}], "Rice & Biryani": [{"name": "Plain Rice", "prices": {"Quarter (₹)": 100, "Half (₹)": 140, "Full (₹)": 180}}, {"name": "Jeera Rice", "prices": {"Quarter (₹)": 120, "Half (₹)": 160, "Full (₹)": 200}}, {"name": "Fried Rice", "prices": {"Half (₹)": 200, "Full (₹)": 220}}, {"name": "Matar Pulao", "prices": {"Half (₹)": 140, "Full (₹)": 220}}, {"name": "Veg Biryani", "prices": {"Half (₹)": 150, "Full (₹)": 240}}, {"name": "Paneer Pulao", "prices": {"Half (₹)": 150, "Full (₹)": 250}}, {"name": "Rajma Rice", "prices": {"Half (₹)": 100, "Full (₹)": 200}}, {"name": "Chole Rice", "prices": {"Half (₹)": 100, "Full (₹)": 200}}, {"name": "Kadhi Pakoda Rice", "prices": {"Half (₹)": 150, "Full (₹)": 220}}], "Roti & Naan": [{"name": "Tandoori Roti", "prices": {"Price (₹)": 10}}, {"name": "Butter Tandoori Roti", "prices": {"Price (₹)": 12}}, {"name": "Aloo Naan", "prices": {"Price (₹)": 50}}, {"name": "Garlic Naan", "prices": {"Price (₹)": 60}}, {"name": "Gobhi Naan", "prices": {"Price (₹)": 50}}, {"name": "Butter Naan", "prices": {"Price (₹)": 35}}, {"name": "Plain Naan", "prices": {"Price (₹)": 30}}, {"name": "Paneer Naan", "prices": {"Price (₹)": 60}}, {"name": "Plain Tawa Roti", "prices": {"Price (₹)": 10}}, {"name": "Tawa Butter Roti", "prices": {"Price (₹)": 12}}, {"name": "Laccha Paratha", "prices": {"Price (₹)": 40}}]};
+const cats=Object.keys(menuData);let active=cats[0],cart=[];
+const tabs=document.getElementById('tabs'),menu=document.getElementById('menu');
+function priceEntries(prices){return Object.entries(prices).map(([k,v])=>[k.replace(' (₹)',''),v]);}
+function renderTabs(){tabs.innerHTML=cats.map(c=>`<button class="tab ${c===active?'active':''}" onclick="active='${c.replace(/'/g,"\\'")}';render()">${c}</button>`).join('')}
+function render(){
+renderTabs();let items=menuData[active]||[];
+menu.innerHTML=`<h3 class="section-title">${active}</h3><div class="menu-grid">${items.map((it,i)=>{let opts=priceEntries(it.prices);return `<article class="item"><span class="veg"></span><div class="info"><div class="name">${it.name}</div><div class="price">${opts.map(o=>o[0]+': ₹'+o[1]).join(' · ')}</div></div><div class="controls">${opts.length>1?`<select class="size" id="s${i}">${opts.map((o,j)=>`<option value="${j}">${o[0]}</option>`).join('')}</select>`:''}<button class="add" onclick="addItem(${i})">ADD</button></div></article>`}).join('')}</div>`;
+}
+function addItem(i){let it=menuData[active][i],opts=priceEntries(it.prices),sel=opts.length>1?Number(document.getElementById('s'+i).value):0,o=opts[sel];let key=it.name+'|'+o[0],found=cart.find(x=>x.key===key);if(found)found.qty++;else cart.push({key,name:it.name,size:o[0],price:o[1],qty:1});updateCart()}
+function updateCart(){let count=cart.reduce((a,b)=>a+b.qty,0),total=cart.reduce((a,b)=>a+b.qty*b.price,0);document.getElementById('barcount').textContent=`${count} items · ₹${total}`;document.getElementById('total').textContent='₹'+total;document.getElementById('cartitems').innerHTML=cart.length?cart.map((x,i)=>`<div class="cartrow"><div><b>${x.name}</b><br><span style="color:#766">${x.size} · ₹${x.price}</span><div class="qty"><button onclick="changeQty(${i},-1)">−</button> ${x.qty} <button onclick="changeQty(${i},1)">+</button></div></div><b>₹${x.price*x.qty}</b></div>`).join(''):'<div class="empty">Your cart is empty. Add dishes from the menu.</div>'}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCart()}
+function toggleCart(){document.getElementById('cart').classList.toggle('show');document.getElementById('cart').scrollIntoView({behavior:'smooth',block:'start'})}
+let lastOrder=null;
+function printSlip(kind){
+ if(!lastOrder)return;
+ const o=lastOrder;
+ const isKot=kind==='kot';
+ const rows=o.items.map(x=>`<tr><td>${x.name} (${x.size})</td><td>${x.qty}</td>${isKot?'':`<td>₹${x.price*x.qty}</td>`}</tr>`).join('');
+ const body=isKot
+ ? `<h2>SHYAM RASOI SAGARPUR</h2><h3>KITCHEN ORDER TICKET (KOT)</h3><p><b>Order No:</b> ${o.id}<br><b>Time:</b> ${o.time}<br><b>Order Type:</b> ${o.type}<br><b>Customer:</b> ${o.name}<br><b>Mobile:</b> ${o.phone}</p><table><tr><th>Item</th><th>Qty</th></tr>${rows}</table><p><b>Special instructions:</b><br>${o.note||'—'}</p><h3>PREPARE ORDER</h3>`
+ : `<h2>SHYAM RASOI SAGARPUR</h2><h3>CUSTOMER BILL</h3><p><b>Order No:</b> ${o.id}<br><b>Date/Time:</b> ${o.time}<br><b>Customer:</b> ${o.name}<br><b>Mobile:</b> ${o.phone}<br><b>Order Type:</b> ${o.type}</p><table><tr><th>Item</th><th>Qty</th><th>Amount</th></tr>${rows}</table><h3 class="total">TOTAL: ₹${o.total}</h3><p>Thank you! Visit again.</p>`;
+ const w=window.open('','_blank','width=420,height=650');
+ if(!w){alert('Please allow pop-ups to print.');return;}
+ w.document.write(`<!doctype html><html><head><title>${isKot?'KOT':'Customer Bill'} ${o.id}</title><style>body{font:14px Arial;margin:16px;color:#111}h2,h3{text-align:center;margin:7px 0}p{line-height:1.55}table{width:100%;border-collapse:collapse;margin:12px 0}td,th{border-bottom:1px dashed #777;padding:7px 3px;text-align:left}td:nth-child(2),th:nth-child(2){text-align:center}.total{text-align:right;margin-top:18px}@media print{button{display:none}body{margin:4mm}}</style></head><body>${body}<button onclick="window.print()">Print ${isKot?'KOT':'Bill'}</button></body></html>`);
+ w.document.close();
+}
+function placeOrder(){
+ if(!cart.length){alert('Please add items first.');return}
+ let name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim();
+ if(!name||!phone){alert('Please enter customer name and mobile number.');return}
+ let total=cart.reduce((a,b)=>a+b.qty*b.price,0);
+ lastOrder={id:'SR'+Date.now().toString().slice(-6),time:new Date().toLocaleString(),name,phone,type:document.getElementById('ordertype').value,note:document.getElementById('address').value.trim(),items:cart.map(x=>({...x})),total};
+ document.getElementById('printactions').style.display='block';
+ document.getElementById('orderid').textContent=lastOrder.id;
+ document.getElementById('printactions').scrollIntoView({behavior:'smooth',block:'center'});
+ alert('Demo order created. Print KOT for kitchen and Bill for customer.');
+}
+render();updateCart();
+</script></body></html>
+
